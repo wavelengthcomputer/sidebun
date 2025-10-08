@@ -45,6 +45,7 @@ export default function createConfig(pkg, input = "src/index.ts", plugins = []) 
                 "return await import('sidequest');": "return require('sidequest');",
                 '"workers", "main.js"': '"workers", "main.cjs"',
                 '"shared-runner", "runner.js"': '"shared-runner", "runner.cjs"',
+                '"shared-runner", "runner-worker.js"': '"shared-runner", "runner-worker.cjs"',
               },
             }),
           ]
