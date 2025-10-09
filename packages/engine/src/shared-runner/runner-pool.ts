@@ -192,7 +192,14 @@ export class RunnerPool {
       cleanup();
       // Spawn a replacement to keep capacity if needed
       const replacement = this.acquireWorker() ?? this.spawnWorker();
-      this.idleWorkers.push(replacement);
+      const next = this.queue.shift();
+      if (next) {
+        // Immediately dispatch next queued task on the replacement worker
+        this.executeOnWorker(replacement, next);
+      } else {
+        // No queued tasks; keep replacement idle
+        this.idleWorkers.push(replacement);
+      }
       task.reject(new Error("The task has been aborted"));
     };
     if (task.signal) {
